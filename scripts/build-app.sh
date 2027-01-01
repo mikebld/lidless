@@ -7,6 +7,7 @@ swift build -c release
 app=build/Lidless.app
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
+cp -R Resources "$app/Contents/"
 cp .build/release/Lidless "$app/Contents/MacOS/"
 cp scripts/Info.plist "$app/Contents/"
 codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"

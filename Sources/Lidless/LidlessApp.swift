@@ -4,9 +4,16 @@ import SwiftUI
 struct LidlessApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
 
+    private var menuBarImageName: String {
+        delegate.controller.preferences.isEnabled ? "LidOnTemplate" : "LidOffTemplate"
+    }
+
     var body: some Scene {
-        MenuBarExtra("Lidless", systemImage: delegate.controller.preferences.isEnabled ? "laptopcomputer" : "laptopcomputer.slash") {
+        MenuBarExtra {
             PanelView(controller: delegate.controller)
+        } label: {
+            Image(nsImage: NSImage(named: menuBarImageName)!)
+                .accessibilityLabel("Lidless")
         }
         .menuBarExtraStyle(.window)
         Settings {
