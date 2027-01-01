@@ -32,7 +32,8 @@ final class Accelerometer {
         IOHIDDeviceRegisterInputReportCallback(device, report, Self.reportCapacity, { context, _, _, _, _, bytes, length in
             guard let context, let sample = Accelerometer.parse(bytes, length: length) else { return }
             let sensor = Unmanaged<Accelerometer>.fromOpaque(context).takeUnretainedValue()
-            MainActor.assumeIsolated { sensor.onSample(sample) }
+            // Closing the device inside its own callback crashes IOKit, and onSample may call stop().
+            DispatchQueue.main.async { sensor.deliver(sample) }
         }, Unmanaged.passUnretained(self).toOpaque())
         IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
     }
@@ -42,6 +43,11 @@ final class Accelerometer {
         IOHIDDeviceUnscheduleFromRunLoop(device, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
         IOHIDDeviceClose(device, IOOptionBits(kIOHIDOptionsTypeNone))
         self.device = nil
+    }
+
+    private func deliver(_ sample: Acceleration) {
+        guard device != nil else { return }
+        onSample(sample)
     }
 
     private static func enableReporting() {
