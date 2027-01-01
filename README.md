@@ -48,6 +48,11 @@ Movement in the first 5 seconds after closing is ignored, so closing the lid doe
 
 Letting go means macOS decides. With an external display and power connected, it normally stays awake with the lid closed.
 
+## Known limits
+
+- This is new software, tested on one Mac. Try it at home with your own machine before you trust it in a bag.
+- macOS can take up to 30 seconds to finish going to sleep. If you open the lid in that time, the Mac may still sleep once with the lid open.
+
 ## How it works
 
 - The lid override is `kPMSetClamshellSleepState`, a call to the kernel's power manager. Apple does not document it, and a macOS update could break it.
@@ -66,3 +71,9 @@ log show --last 1h --predicate 'subsystem == "com.mihaibold.lidless"'
 ```sh
 swift test
 ```
+
+The icons are drawn in code. To change them, edit `scripts/make-icons.swift` and run `swift scripts/make-icons.swift`.
+
+## License
+
+[MIT](LICENSE)
