@@ -1,6 +1,20 @@
 # Lidless
 
-A macOS menu bar app that keeps a MacBook running with the lid closed while it sits still and is online. Pick it up and normal sleep comes back.
+Close your MacBook and it keeps working. Pick it up and it goes to sleep.
+
+Lidless is a macOS menu bar app that uses the motion sensor inside Apple silicon MacBooks to tell a closed laptop on a desk from one on its way into a bag.
+
+## Why movement matters
+
+Turning off lid sleep is easy. Remembering to turn it back on is not, and a MacBook left running in a bag gets hot and drains its battery.
+
+Lidless watches for the moment you pick the Mac up:
+
+- **Still on the desk:** downloads, builds and agents keep running with the lid closed.
+- **Lifted, tilted or carried:** Lidless lets go, and macOS sleeps as it normally would.
+- **A bump or typing nearby:** ignored. Shaking has to last, or the Mac has to end up at a different angle.
+
+It also lets go when the Mac goes offline or the battery runs low. You can tune the movement thresholds in Settings, where a live meter shows what the sensor feels.
 
 ## Requirements
 
